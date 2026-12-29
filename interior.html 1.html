@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdant Atelier | Luxury Interior Design Studio</title>
+<meta name="description" content="Verdant Atelier designs residential and commercial interiors that breathe. Book a consultation.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F5F3E9;--green:#536B50;--sage:#A8B49B;--gold:#B39A6A;--deep:#263C2D;--char:#3a3a36;--r:6px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--cream);color:var(--char);font:400 1rem/1.7 'DM Sans',sans-serif;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Playfair Display',serif;color:var(--deep);font-weight:400;line-height:1.15}
+h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:1.5rem}
+h3{font-size:1.3rem;margin-bottom:.5rem}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:var(--cream);display:grid;place-content:center;gap:1.5rem;justify-items:center}
+#loader img{width:180px;animation:pulse 1.6s ease-in-out infinite}
+.bar{width:180px;height:2px;background:var(--sage)}
+.bar span{display:block;height:100%;width:0;background:var(--green)}
+@keyframes pulse{50%{opacity:.55;transform:scale(.97)}}
+
+/* nav */
+#nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.9rem 5vw;transition:background .4s,box-shadow .4s}
+#nav.solid{background:rgba(245,243,233,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(83,107,80,.2)}
+.brand img{height:44px;width:auto}
+#menu{display:flex;gap:2rem;align-items:center}
+#menu a{font-weight:500;font-size:.95rem;position:relative}
+#menu a:not(.cta)::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--gold);transition:width .3s}
+#menu a:hover::after{width:100%}
+.cta{background:var(--green);color:var(--cream);padding:.55rem 1.2rem;border-radius:var(--r);transition:background .3s}
+.cta:hover{background:var(--deep)}
+#burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer}
+#burger i{display:block;height:2px;background:var(--deep);margin:7px 8px;transition:transform .3s}
+
+/* hero */
+#hero{position:relative;height:100vh;min-height:620px;display:flex;align-items:center;overflow:hidden;background:linear-gradient(160deg,#ece8d6,var(--sage))}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{position:relative;z-index:2;padding:0 5vw;max-width:640px;pointer-events:none}
+.hero-copy *{pointer-events:auto}
+.brandline{letter-spacing:.35em;color:var(--green);font-weight:700;font-size:.85rem;margin-bottom:1rem}
+h1{font-size:clamp(2.6rem,6.5vw,5.4rem);margin-bottom:1.2rem;text-transform:uppercase;letter-spacing:.01em}
+.tag{font-family:'Playfair Display',serif;font-style:italic;font-size:1.35rem;color:var(--green);margin-bottom:2rem}
+.btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.85rem 1.8rem;border-radius:var(--r);font-weight:500;border:1px solid var(--green);cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .3s,background .3s,color .3s}
+.btn.solid{background:var(--green);color:var(--cream)}
+.btn.ghost{background:transparent;color:var(--deep)}
+.btn:hover{transform:translateY(-3px);background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.scrollhint{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);font-size:.8rem;color:var(--deep);z-index:2;opacity:.7}
+
+/* layout */
+.wrap{padding:7rem 5vw;max-width:1300px;margin:auto}
+.center{text-align:center}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+.imgs{position:relative;padding-bottom:18%}
+.imgs img{border-radius:var(--r);box-shadow:0 30px 60px -25px rgba(38,60,45,.45);aspect-ratio:4/5;object-fit:cover;width:80%}
+.imgs .small{position:absolute;right:0;bottom:0;width:48%;aspect-ratio:1;border:8px solid var(--cream)}
+.txt p{margin-bottom:1rem;max-width:56ch}
+.stats{display:flex;gap:2.5rem;margin-top:2rem}
+.stats b{font:600 2.4rem 'Playfair Display',serif;color:var(--green);display:block}
+.stats span{font-size:.85rem}
+
+/* services */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;perspective:1000px}
+.card{background:#fff;padding:2rem 1.6rem;border-radius:var(--r);border-top:3px solid var(--sage);min-height:190px;transform-style:preserve-3d;transition:transform .15s,box-shadow .3s,border-color .3s;will-change:transform}
+.card:hover{box-shadow:0 25px 45px -20px rgba(38,60,45,.4);border-color:var(--gold)}
+.card p{font-size:.95rem}
+
+/* portfolio */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2.5rem}
+.filters button{background:none;border:1px solid var(--sage);padding:.5rem 1.1rem;border-radius:99px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--deep);transition:.3s}
+.filters .on,.filters button:hover{background:var(--green);color:var(--cream);border-color:var(--green)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.gallery figure{position:relative;overflow:hidden;border-radius:var(--r);aspect-ratio:4/5;background:var(--sage)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.gallery figure:hover img{transform:scale(1.08)}
+figcaption{position:absolute;inset:auto 0 0;padding:2.5rem 1.2rem 1rem;color:var(--cream);font:1.2rem 'Playfair Display',serif;background:linear-gradient(transparent,rgba(38,60,45,.85));transform:translateY(40%);opacity:0;transition:.4s}
+figure:hover figcaption{transform:none;opacity:1}
+
+/* featured */
+.feature{display:grid;grid-template-columns:1.3fr 1fr;gap:4vw;align-items:center;margin-bottom:5rem}
+.feature.flip{grid-template-columns:1fr 1.3fr}
+.feature.flip img{order:2}
+.feature img{border-radius:var(--r);aspect-ratio:16/11;object-fit:cover;width:100%;box-shadow:0 40px 70px -30px rgba(38,60,45,.55);background:var(--sage)}
+.feature h3{font-size:2rem}
+.feature p{margin:.8rem 0 1.2rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.2rem;margin-bottom:1.6rem}
+dt{color:var(--gold);font-weight:700}
+
+/* process */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;position:relative}
+.steps::before{content:"";position:absolute;top:28px;left:8%;right:8%;height:1px;background:var(--sage)}
+.steps li{position:relative;text-align:center}
+.steps b{display:grid;place-content:center;width:56px;height:56px;margin:0 auto 1rem;border-radius:50%;background:var(--green);color:var(--cream);font:1.3rem 'Playfair Display',serif}
+
+/* why */
+.dark{max-width:none;background:var(--green);color:var(--cream)}
+.dark h2,.dark h3{color:var(--cream)}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:2rem;max-width:1300px;margin:auto}
+.grid5 div{border-left:1px solid var(--gold);padding-left:1.2rem}
+
+/* testimonials */
+.carousel{max-width:760px;margin:auto;text-align:center;position:relative}
+blockquote{display:none;font-family:'Playfair Display',serif;font-size:clamp(1.3rem,2.5vw,1.8rem);line-height:1.5;color:var(--deep)}
+blockquote.on{display:block}
+cite{display:block;margin-top:1.5rem;font:500 .95rem 'DM Sans',sans-serif;color:var(--green)}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:1.5rem;margin-top:2rem}
+.ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--green);background:none;cursor:pointer;font-size:1.1rem;color:var(--deep);transition:.3s}
+.ctrl button:hover{background:var(--green);color:var(--cream)}
+#dots{display:flex;gap:.5rem}
+#dots i{width:8px;height:8px;border-radius:50%;background:var(--sage);transition:.3s}
+#dots i.on{background:var(--gold);transform:scale(1.4)}
+
+/* contact */
+.info{list-style:none;margin:1.5rem 0}
+.info li{display:grid;grid-template-columns:80px 1fr;padding:.5rem 0;border-bottom:1px solid var(--sage)}
+.info b{color:var(--green)}
+#wa{margin:.5rem 0 1.5rem;background:#25683f;border-color:#25683f}
+.map{display:grid;place-content:center;text-align:center;height:160px;padding:1rem;border:1px dashed var(--green);border-radius:var(--r);font-size:.9rem;background:rgba(168,180,155,.2)}
+form{display:grid;gap:1rem;background:#fff;padding:2.2rem;border-radius:var(--r);box-shadow:0 30px 60px -30px rgba(38,60,45,.4)}
+label{display:grid;gap:.3rem;font-weight:500;font-size:.9rem;color:var(--deep)}
+input,select,textarea{font:inherit;padding:.7rem .8rem;border:1px solid var(--sage);border-radius:var(--r);background:var(--cream);color:var(--char)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+input.bad{border-color:#a33}
+#status{min-height:1.4em;font-size:.9rem;color:var(--green)}
+footer{background:var(--deep);color:var(--sage);text-align:center;padding:3rem 1rem;display:grid;gap:1rem;justify-items:center}
+footer img{height:48px;filter:brightness(0) invert(1) opacity(.85)}
+
+/* tablet and mobile */
+@media(max-width:1000px){.grid4{grid-template-columns:repeat(2,1fr)}.grid5{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.steps::before{display:none}.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){
+  #burger{display:block;z-index:60}
+  #menu{position:fixed;inset:0;background:var(--cream);flex-direction:column;justify-content:center;font-size:1.4rem;transform:translateX(100%);transition:transform .5s}
+  #menu.open{transform:none}
+  .wrap{padding:4.5rem 6vw}.split,.feature,.feature.flip{grid-template-columns:1fr}.feature.flip img{order:0}
+  .grid4,.grid5,.steps,.gallery{grid-template-columns:1fr}
+  .hero-copy{margin-top:-22vh}.stats{gap:1.2rem}
+  figcaption{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+
+/* photo hero */
+#hero{background:var(--deep)}
+.slides{position:absolute;inset:-30px}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity}
+#hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(24,40,29,.82) 0,rgba(24,40,29,.5) 45%,rgba(24,40,29,.12) 100%),linear-gradient(0deg,rgba(24,40,29,.5),transparent 35%)}
+#hero h1,#hero .tag{color:var(--cream)}
+#hero .brandline{color:var(--gold)}
+#hero .btn.ghost{color:var(--cream);border-color:var(--cream)}
+#hero .scrollhint{color:var(--cream)}
+#nav:not(.solid) #menu a:not(.cta){color:var(--cream)}
+#nav:not(.solid) .brand img{filter:drop-shadow(0 1px 6px rgba(0,0,0,.35))}
+.card:hover{transform:translateY(-6px)}
+@media(max-width:760px){#hero::after{background:linear-gradient(180deg,rgba(24,40,29,.7),rgba(24,40,29,.55))}}
+
+/* images in services, process, why, contact */
+.card{padding:0;overflow:hidden;border-top:0}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--sage);transition:transform .8s}
+.card:hover img{transform:scale(1.07)}
+.card .cb{padding:1.4rem 1.4rem 1.6rem;position:relative;background:#fff;border-top:3px solid var(--gold)}
+.steps::before{display:none}
+.steps li img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);background:var(--sage);box-shadow:0 20px 40px -22px rgba(38,60,45,.5)}
+.steps b{margin:-28px auto 1rem;position:relative;border:4px solid var(--cream)}
+.dark{background:linear-gradient(rgba(30,48,35,.9),rgba(30,48,35,.9)),url("https://images.unsplash.com/photo-1600210492486?w=1800&q=75") center/cover}
+.cimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);margin:.5rem 0 1.2rem;background:var(--sage);box-shadow:0 25px 50px -28px rgba(38,60,45,.5)}
+
+iframe.map{display:block;width:100%;height:260px;border:0;padding:0;filter:saturate(.8) sepia(.12);box-shadow:0 25px 50px -28px rgba(38,60,45,.5)}
+
+</style>
+</head>
+<body>
+
+<div id="loader"><img src="logo.png" alt="Verdant Atelier logo"><div class="bar"><span></span></div></div>
+
+<header id="nav">
+  <a href="#hero" class="brand"><img src="logo.png" alt="Verdant Atelier"></a>
+  <nav id="menu">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a>
+    <a href="#process">Process</a><a href="#testimonials">Reviews</a><a href="#contact" class="cta">Book Consultation</a>
+  </nav>
+  <button id="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main>
+<section id="hero">
+  <div class="slides" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=2000&q=80" alt="">
+    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=2000&q=80" alt="">
+    <img src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=2000&q=80" alt="">
+  </div>
+  <div class="hero-copy">
+    <p class="brandline">VERDANT ATELIER</p>
+    <h1>Designing Spaces.<br>Creating Stories.</h1>
+    <p class="tag">Spaces That Breathe. Designs That Inspire.</p>
+    <div class="btns"><a class="btn solid" href="#portfolio">Explore Projects</a><a class="btn ghost" href="#contact">Book Consultation</a></div>
+  </div>
+  <p class="scrollhint">Scroll to explore</p>
+</section>
+
+<section id="about" class="wrap split">
+  <div class="imgs">
+    <img class="r" loading="lazy" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900&q=75" alt="Calm living room with green accents">
+    <img class="r small" loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=75" alt="Detail of natural materials">
+  </div>
+  <div class="txt">
+    <h2 class="reveal">Rooms shaped by light, material and calm.</h2>
+    <p class="reveal">Verdant Atelier is an interior studio built on one idea: a home should feel as natural as a garden and as precise as architecture. We start with how you live, then choose proportion, texture and colour to match.</p>
+    <p class="reveal">Our palette comes from the outdoors. Stone, oak, linen and brass sit beside deep greens, so every space feels settled and lasting rather than trend-driven.</p>
+    <div class="stats reveal"><div><b data-n="120">0</b><span>Homes completed</span></div><div><b data-n="12">0</b><span>Years of practice</span></div><div><b data-n="18">0</b><span>Design awards</span></div></div>
+  </div>
+</section>
+
+<section id="services" class="wrap">
+  <h2 class="reveal center">Our Services</h2>
+  <div class="grid4">
+    <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=75" alt="Residential Interior Design"><div class="cb"><h3>Residential Interior Design</h3><p>Complete homes designed around your routines.</p></div></article>
+    <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=75" alt="Commercial Interior Design"><div class="cb"><h3>Commercial Interior Design</h3><p>Offices, retail and hospitality with a clear identity.</p></div></article>
+    <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=75" alt="Modular Kitchen Design"><div class="cb"><h3>Modular Kitchen Design</h3><p>Efficient layouts with durable, refined finishes.</p></div></article>
+    <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=75" alt="Bedroom Design"><div class="cb"><h3>Bedroom Design</h3><p>Restful rooms with layered light and soft texture.</p></div></article>
+    <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=75" alt="Space Planning"><div class="cb"><h3>Space Planning</h3><p>Floor plans that improve flow and storage.</p></div></article>
+    <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=75" alt="Furniture &amp; Styling"><div class="cb"><h3>Furniture &amp; Styling</h3><p>Custom and curated pieces, finished with styling.</p></div></article>
+    <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=800&q=75" alt="Renovation &amp; Makeover"><div class="cb"><h3>Renovation &amp; Makeover</h3><p>Refresh or rebuild a space without losing its character.</p></div></article>
+    <article class="card"><img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=75" alt="3D Interior Visualization"><div class="cb"><h3>3D Interior Visualization</h3><p>Photoreal renders so you approve before we build.</p></div></article>
+  </div>
+</section>
+
+<section id="portfolio" class="wrap">
+  <h2 class="reveal center">Our Portfolio</h2>
+  <div class="filters" role="tablist">
+    <button class="on" data-f="all">All</button><button data-f="living">Luxury Living Rooms</button><button data-f="bedroom">Modern Bedrooms</button>
+    <button data-f="kitchen">Designer Kitchens</button><button data-f="apartment">Luxury Apartments</button><button data-f="minimal">Minimalist Interiors</button><button data-f="commercial">Commercial Spaces</button>
+  </div>
+  <div class="gallery">
+    <figure data-c="living"><img loading="lazy" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=75" alt="Luxury living room"><figcaption>Sage Lounge</figcaption></figure>
+    <figure data-c="bedroom"><img loading="lazy" src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=75" alt="Modern bedroom"><figcaption>Linen Bedroom</figcaption></figure>
+    <figure data-c="kitchen"><img loading="lazy" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=75" alt="Designer kitchen"><figcaption>Oak Kitchen</figcaption></figure>
+    <figure data-c="apartment"><img loading="lazy" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=75" alt="Luxury apartment"><figcaption>Skyline Apartment</figcaption></figure>
+    <figure data-c="minimal"><img loading="lazy" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=75" alt="Minimalist interior"><figcaption>Quiet Room</figcaption></figure>
+    <figure data-c="commercial"><img loading="lazy" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=75" alt="Commercial office"><figcaption>Studio Office</figcaption></figure>
+  </div>
+</section>
+
+<section id="featured" class="wrap">
+  <h2 class="reveal center">Featured Projects</h2>
+  <article class="feature">
+    <img class="float" loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=75" alt="The Fern House interior">
+    <div><h3>The Fern House</h3><p>A 4,200 sq ft family home where oak joinery, lime plaster and an internal courtyard bring the garden indoors.</p><dl><dt>Scope</dt><dd>Full interiors</dd><dt>Duration</dt><dd>9 months</dd></dl><a class="btn solid" href="#contact">Explore Project</a></div>
+  </article>
+  <article class="feature flip">
+    <img class="float" loading="lazy" src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?w=1200&q=75" alt="Moss Residence interior">
+    <div><h3>Moss Residence</h3><p>A compact city apartment re-planned with built-in storage, a green-toned kitchen and brass details.</p><dl><dt>Scope</dt><dd>Renovation</dd><dt>Duration</dt><dd>5 months</dd></dl><a class="btn solid" href="#contact">Explore Project</a></div>
+  </article>
+</section>
+
+<section id="process" class="wrap">
+  <h2 class="reveal center">Design Process</h2>
+  <ol class="steps">
+    <li><img loading="lazy" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=75" alt="Discover"><b>1</b><h3>Discover</h3><p>We listen, measure and study how you use the space.</p></li>
+    <li><img loading="lazy" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=75" alt="Design"><b>2</b><h3>Design</h3><p>Concepts, plans and 3D views, refined with you.</p></li>
+    <li><img loading="lazy" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=75" alt="Create"><b>3</b><h3>Create</h3><p>Our craftspeople build and install to the drawings.</p></li>
+    <li><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=75" alt="Experience"><b>4</b><h3>Experience</h3><p>Final styling, handover and aftercare.</p></li>
+  </ol>
+</section>
+
+<section id="why" class="wrap dark">
+  <h2 class="reveal center">Why Choose Us</h2>
+  <div class="grid5">
+    <div><h3>Creative Design Approach</h3><p>Original ideas, never a template.</p></div>
+    <div><h3>Premium Materials</h3><p>Natural stone, solid wood, fine fabrics.</p></div>
+    <div><h3>Attention to Detail</h3><p>Every joint, edge and finish reviewed.</p></div>
+    <div><h3>Personalized Solutions</h3><p>Designed around your life and budget.</p></div>
+    <div><h3>Functional &amp; Timeless Interiors</h3><p>Rooms that work daily and age well.</p></div>
+  </div>
+</section>
+
+<section id="testimonials" class="wrap">
+  <h2 class="reveal center">Client Reviews</h2>
+  <div class="carousel" aria-live="polite">
+    <blockquote class="on"><p>They understood our home before we could explain it. Every room feels calm and completely ours.</p><cite>Neha &amp; Rohan Kapoor, Fern House</cite></blockquote>
+    <blockquote><p>On time, on budget, and the finishing is the best I have seen. The 3D views matched the result exactly.</p><cite>Vikram Sethi, Moss Residence</cite></blockquote>
+    <blockquote><p>Our new office changed how the team works. Clients comment on the space as soon as they walk in.</p><cite>Anita Rao, Studio Office</cite></blockquote>
+    <div class="ctrl"><button id="prev" aria-label="Previous review">&#8592;</button><span id="dots"></span><button id="next" aria-label="Next review">&#8594;</button></div>
+  </div>
+</section>
+
+<section id="contact" class="wrap split">
+  <div class="txt">
+    <h2 class="reveal">Book a consultation</h2>
+    <p class="reveal">Tell us about your space. We reply within one working day.</p>
+    <img class="cimg" loading="lazy" src="https://images.unsplash.com/photo-1600607687939?w=900&q=75" alt="Interior designed by Verdant Atelier">
+    <ul class="info">
+      <li><b>Phone</b><a href="tel:+919876543210">+91 98765 43210</a></li>
+      <li><b>Email</b><a href="mailto:hello@verdantatelier.com">hello@verdantatelier.com</a></li>
+      <li><b>Studio</b>12 Garden Court, Design District, New Delhi 110001</li>
+    </ul>
+    <a class="btn solid" id="wa" href="#" target="_blank" rel="noopener">WhatsApp Enquiry</a>
+    <iframe class="map" loading="lazy" title="Verdant Atelier studio location" src="https://www.google.com/maps?q=Connaught+Place,+New+Delhi&output=embed" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+  <form id="form" novalidate>
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Project type<select name="type"><option>Residential</option><option>Commercial</option><option>Kitchen</option><option>Bedroom</option><option>Renovation</option></select></label>
+    <label>Preferred date<input name="date" type="date"></label>
+    <label>Message<textarea name="msg" rows="4"></textarea></label>
+    <button class="btn solid" type="submit">Send &amp; Book on WhatsApp</button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer><img src="logo.png" alt="Verdant Atelier"><p>&copy; 2026 Verdant Atelier. Spaces That Breathe.</p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ============ CONFIG ============ */
+const WHATSAPP_NUMBER = "919876543210"; // country code + number, no + or spaces
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isMobile = matchMedia("(max-width: 760px)").matches;
+if (window.gsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+/* ============ LOADER ============ */
+function hideLoader() {
+  const l = $("#loader");
+  if (!l || !window.gsap) { l && l.remove(); return; }
+  gsap.timeline()
+    .to(".bar span", { width: "100%", duration: reduce ? .1 : 1.3, ease: "power2.inOut" })
+    .to(l, { opacity: 0, duration: .6, onComplete: () => l.remove() })
+    .from(".hero-copy > *", { y: 40, opacity: 0, duration: 1, stagger: .15, ease: "power3.out" }, "-=.2");
+}
+window.addEventListener("load", hideLoader);
+setTimeout(() => { const l = $("#loader"); if (l) l.remove(); }, 6000);
+
+/* ============ NAV ============ */
+const nav = $("#nav"), menu = $("#menu"), burger = $("#burger");
+addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 60), { passive: true });
+burger.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
+  $$("i", burger).forEach((b, i) => b.style.transform = open ? `translateY(${i ? -4 : 4}px) rotate(${i ? -45 : 45}deg)` : "");
+});
+$$("#menu a").forEach(a => a.addEventListener("click", () => { if (menu.classList.contains("open")) burger.click(); }));
+
+/* ============ HERO PHOTO SLIDESHOW ============ */
+(function hero() {
+  const imgs = $$("#hero .slides img"); if (!imgs.length) return;
+  let i = 0;
+  if (!window.gsap) { imgs[0].style.opacity = 1; return; }
+  const kenburns = el => { gsap.set(el, { scale: 1.12 }); gsap.to(el, { scale: 1, duration: 9, ease: "none" }); };
+  gsap.set(imgs[0], { opacity: 1 }); kenburns(imgs[0]);
+  if (!reduce) setInterval(() => {
+    const out = imgs[i]; i = (i + 1) % imgs.length; const inn = imgs[i];
+    gsap.to(out, { opacity: 0, duration: 1.8 }); gsap.to(inn, { opacity: 1, duration: 1.8 }); kenburns(inn);
+  }, 6500);
+  if (matchMedia("(hover:hover)").matches && !reduce)
+    addEventListener("pointermove", e => gsap.to(".slides", { x: -(e.clientX / innerWidth - .5) * 24, y: -(e.clientY / innerHeight - .5) * 14, duration: 1.2, ease: "power2.out" }), { passive: true });
+  if (window.ScrollTrigger && !reduce) gsap.to(".slides", { yPercent: 12, ease: "none", scrollTrigger: { trigger: "#hero", scrub: true, start: "top top", end: "bottom top" } });
+})();
+
+/* ============ SCROLL ANIMATIONS ============ */
+if (window.gsap && window.ScrollTrigger && !reduce) {
+  $$(".reveal").forEach(el => gsap.from(el, { y: 36, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } }));
+  $$(".imgs img").forEach((el, n) => gsap.fromTo(el, { yPercent: n ? 12 : 4 }, { yPercent: n ? -12 : -4, ease: "none", scrollTrigger: { trigger: "#about", scrub: true } }));
+  $$(".float").forEach(el => gsap.fromTo(el, { y: 40, rotateX: 6 }, { y: -30, rotateX: 0, ease: "none", scrollTrigger: { trigger: el, scrub: true } }));
+  gsap.from(".steps li", { y: 50, opacity: 0, stagger: .18, duration: .9, scrollTrigger: { trigger: ".steps", start: "top 80%", once: true } });
+  gsap.from(".grid5 div", { x: -30, opacity: 0, stagger: .12, duration: .8, scrollTrigger: { trigger: ".grid5", start: "top 82%", once: true } });
+  gsap.from(".card", { y: 50, opacity: 0, stagger: .08, duration: .8, scrollTrigger: { trigger: ".grid4", start: "top 82%", once: true } });
+}
+$$("[data-n]").forEach(el => {
+  const end = +el.dataset.n, o = { v: 0 };
+  const run = () => window.gsap ? gsap.to(o, { v: end, duration: 1.6, ease: "power1.out", onUpdate: () => el.textContent = Math.round(o.v) + "+" }) : el.textContent = end + "+";
+  window.ScrollTrigger ? ScrollTrigger.create({ trigger: el, start: "top 90%", once: true, onEnter: run }) : run();
+});
+
+/* ============ PORTFOLIO FILTER ============ */
+const figs = $$(".gallery figure");
+$$(".filters button").forEach(b => b.addEventListener("click", () => {
+  $$(".filters button").forEach(x => x.classList.toggle("on", x === b));
+  const f = b.dataset.f;
+  figs.forEach(fig => {
+    const show = f === "all" || fig.dataset.c === f;
+    if (show) { fig.style.display = ""; if (window.gsap) gsap.fromTo(fig, { opacity: 0, scale: .94 }, { opacity: 1, scale: 1, duration: .5 }); }
+    else fig.style.display = "none";
+  });
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+}));
+
+/* ============ TESTIMONIAL CAROUSEL ============ */
+(function carousel() {
+  const slides = $$("blockquote"), dots = $("#dots"); let i = 0, timer;
+  slides.forEach(() => dots.appendChild(document.createElement("i")));
+  const show = n => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle("on", k === i));
+    $$("i", dots).forEach((d, k) => d.classList.toggle("on", k === i));
+    if (window.gsap) gsap.fromTo(slides[i], { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: .7, ease: "power2.out" });
+  };
+  const auto = () => { clearInterval(timer); timer = setInterval(() => show(i + 1), 6000); };
+  $("#next").onclick = () => { show(i + 1); auto(); };
+  $("#prev").onclick = () => { show(i - 1); auto(); };
+  show(0); auto();
+})();
+
+/* ============ CONTACT + WHATSAPP ============ */
+const wa = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+$("#wa").href = wa("Hello Verdant Atelier, I would like to enquire about an interior design project.");
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f)), st = $("#status");
+  let ok = true;
+  ["name", "phone", "email"].forEach(n => {
+    const el = f.elements[n];
+    const valid = el.value.trim() && (n !== "email" || /^\S+@\S+\.\S+$/.test(el.value)) && (n !== "phone" || el.value.replace(/\D/g, "").length >= 8);
+    el.classList.toggle("bad", !valid); if (!valid) ok = false;
+  });
+  if (!ok) { st.style.color = "#a33"; st.textContent = "Please enter your name, a valid phone number and a valid email."; return; }
+  const msg = `Consultation request\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}\nProject: ${d.type}\nPreferred date: ${d.date || "Flexible"}\nMessage: ${d.msg || "-"}`;
+  st.style.color = ""; st.textContent = "Thank you, " + d.name + ". Opening WhatsApp to confirm your consultation.";
+  window.open(wa(msg), "_blank", "noopener");
+  f.reset();
+});
+
+/* ============ IMAGE FALLBACK ============ */
+(function () {
+  const pool = ["1618221195710-dd6b41faaea6","1616486338812-3dadae4b4ace","1600585154340-be6161a56a0c","1600210492486-724fe5c67fb0","1556909114-f6e7ad7d3136","1540518614846-7eded433c457","1600566753190-17f0baa2a6c3","1497366216548-37526070297c","1600121848594-d8644e57abab","1600607687939-ce8a6c25118c"];
+  const plain = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#A8B49B'/><stop offset='1' stop-color='#536B50'/></linearGradient></defs><rect width='800' height='600' fill='url(#g)'/></svg>");
+  document.addEventListener("error", e => {
+    const img = e.target; if (img.tagName !== "IMG" || img.dataset.fb === "done") return;
+    const n = +(img.dataset.fb || 0); img.dataset.fb = n;
+    if (n < pool.length) { img.dataset.fb = n + 1; img.src = `https://images.unsplash.com/photo-${pool[(n + (img.src.length % 7)) % pool.length]}?w=900&q=75`; }
+    else { img.dataset.fb = "done"; img.src = plain; }
+  }, true);
+})();
+
+</script>
+</body>
+</html>
